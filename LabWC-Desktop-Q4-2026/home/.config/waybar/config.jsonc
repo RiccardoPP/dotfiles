@@ -1,0 +1,142 @@
+// -*- mode: jsonc -*-
+[
+    {
+        "name": "main",
+        "position": "bottom",
+        "height": 30,
+        "spacing": 0,
+        "reload_style_on_change": true,
+        "modules-left": [
+            "group/hardware",
+            "wlr/taskbar"
+        ],
+        "modules-center": [
+            "ext/workspaces"
+        ],
+        "modules-right": [
+            "group/status",
+            "clock"
+        ],
+        "group/status": {
+            "orientation": "inherit",
+            "modules": [
+                "idle_inhibitor",
+                "custom/gammastep",
+                "pulseaudio",
+                "bluetooth",
+                "network"
+            ]
+        },
+        "group/hardware": {
+            "orientation": "inherit",
+            "modules": [
+                "power-profiles-daemon",
+                "cpu",
+                "memory",
+                "temperature"
+            ]
+        },
+        "ext/workspaces": {
+            "format": "<span text-transform='uppercase'>{icon}</span>",
+            "sort-by-number": true,
+            "active-only": false,
+            "on-click": "activate",
+            "format-icons": {
+                "Workspace 1": "1",
+                "Workspace 2": "2",
+                "Workspace 3": "3",
+                "Workspace 4": "4",
+                "Workspace 5": "5"
+            }
+        },
+        "wlr/taskbar": {
+            "format": "{icon}",
+            "icon-size": 18,
+            "icon-theme": "Haiku",
+            "on-click": "minimize-raise",
+            "on-click-middle": "close",
+            "ignore-list": [
+                "foot",
+                "footclient"
+            ],
+            "rewrite": {
+                "Firefox Web Browser": "",
+                "Sylpheed": "",
+                "Foot": "🗖",
+                "File Manager PCManFM": "",
+                "Code - OSS - URL Handler": "",
+                "Character Map": "",
+                "Qt5 Settings": "",
+                "Customize Look and Feel": "",
+                "PulseAudio Volume Control": "",
+                "mpv Media Player": "",
+                "GNU Image Manipulation Program": "",
+                "Inkscape Vector Graphics Editor": "",
+                "Telegram Desktop": "",
+                "Advanced Network Configuration": ""
+            }
+        },
+        "custom/gammastep": {
+            "exec": "~/.config/scripts/gammastep.sh",
+            "on-click": "~/.config/scripts/gammastep.sh toggle",
+            "return-type": "json",
+            "interval": 5,
+            "tooltip": true
+        },
+        "idle_inhibitor": {
+            "format": "{icon}",
+            "format-icons": {
+                "activated": "IDLE OFF",
+                "deactivated": "IDLE ON"
+            }
+        },
+        "clock": {
+            "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+            "format-alt": "{:%H:%M}",
+            "format": "<span text-transform='uppercase'>{:%a %d %b, %H:%M}</span>"
+        },
+        "cpu": {
+            "format": "CPU {usage}%",
+            "tooltip": false
+        },
+        "memory": {
+            "interval": 30,
+            "format": "RAM {used:0.1f}G",
+            "tooltip": false
+        },
+        "temperature": {
+            "thermal-zone": 1,
+            "critical-threshold": 95,
+            "format": "TEMP {temperatureC}°C",
+            "tooltip": false
+        },
+        "power-profiles-daemon": {
+            "format": "<span text-transform='uppercase'>{profile}</span>",
+            "tooltip-format": "Power profile: {profile}",
+            "tooltip": true
+        },
+        "network": {
+            "format-wifi": "WIFI {ipaddr}/{cidr}",
+            "format-ethernet": "{ipaddr} ",
+            "tooltip-format": "{essid}",
+            "tooltip-format-disconnected": "Disconnected",
+            "format-linked": "{ifname} (No IP) ",
+            "format-disconnected": "OFFLINE",
+            "on-click": "foot --override=pad=0x0 nmtui"
+        },
+        "bluetooth": {
+            "format": "",
+            "format-connected": "BLUETOOTH [{num_connections}]",
+            "on-click": "blueman-manager",
+            "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+            "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+            "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+            "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+        },
+        "pulseaudio": {
+            "format": "VOLUME {volume}%",
+            "format-muted": "MUTED",
+            "on-click": "pavucontrol"
+        }
+    }
+]

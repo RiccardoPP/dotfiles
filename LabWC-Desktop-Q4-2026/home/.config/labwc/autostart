@@ -1,0 +1,75 @@
+#
+# Riccardo Palombo - https://riccardo.im
+#
+
+# ==============================================================================
+# Environment & User Services (Auto-detect Systemd vs. OpenRC)
+# ==============================================================================
+if command -v systemctl >/dev/null 2>&1; then
+    dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP >/dev/null 2>&1 &
+else
+    dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP >/dev/null 2>&1 &
+    openrc -U wayland >/dev/null 2>&1 &
+fi
+
+# ==============================================================================
+# Desktop, Wallpaper & Bar
+# ==============================================================================
+# Desktop icons and wallpaper manager
+pcmanfm-qt --desktop >/dev/null 2>&1 &
+
+# Alternative standalone wallpaper (disable pcmanfm-qt wallpaper if using swaybg)
+# swaybg -i ~/Pictures/hank-wp.png -m fit >/dev/null 2>&1 &
+# swaybg -i ~/Pictures/pattern.png -m tile -c bf7973 >/dev/null 2>&1 &
+
+# Status bar
+waybar >/dev/null 2>&1 &
+
+# ==============================================================================
+# System Daemons & Utilities
+# ==============================================================================
+# Terminal server (for instant footclient windows)
+foot --server >/dev/null 2>&1 &
+
+# Polkit authentication agent
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 &
+
+# Notification daemon
+mako >/dev/null 2>&1 &
+
+# Clipboard history manager
+wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
+
+# ==============================================================================
+# Display & Power Management
+# ==============================================================================
+# Night light / color temperature
+gammastep -O 6000 >/dev/null 2>&1 &
+
+# Suspend system after 10 minutes of inactivity (integrated with Waybar idle_inhibitor)
+if command -v systemctl >/dev/null 2>&1; then
+    swayidle -w timeout 600 'systemctl suspend' >/dev/null 2>&1 &
+else
+    swayidle -w timeout 600 'zzz' >/dev/null 2>&1 &
+fi
+
+# ==============================================================================
+# Optional / Disabled Overrides
+# ==============================================================================
+# Display output configuration
+# wlr-randr --output DP-2 --mode 2560x1440@180 >/dev/null 2>&1 &
+
+# Initial screen brightness
+# brightnessctl set 50% >/dev/null 2>&1 &
+
+# Touchpad gestures (note: labwc natively supports threeFingerDrag in rc.xml)
+# libinput-gestures-setup start >/dev/null 2>&1 &
+
+# Dynamic LabWC menu generator
+# python3 ~/.config/scripts/menu-generator.py -o ~/.config/labwc/menu.xml >/dev/null 2>&1 &
+
+# GTK appearance overrides
+# gsettings set org.gnome.desktop.interface gtk-theme 'WhiteSur-Light' >/dev/null 2>&1 &
+# gsettings set org.gnome.desktop.interface font-name 'Misc OhSnap 8' >/dev/null 2>&1 &
+# gsettings set org.gnome.desktop.interface icon-theme 'Haiku' >/dev/null 2>&1 &
+# gsettings set org.gnome.desktop.interface cursor-theme 'capitaine-cursors' >/dev/null 2>&1 &

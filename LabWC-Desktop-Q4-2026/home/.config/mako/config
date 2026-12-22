@@ -1,0 +1,35 @@
+#
+# Riccardo Palombo - https://riccardo.im
+#
+
+# ==============================================================================
+# Layout & Behavior
+# ==============================================================================
+sort=-time
+layer=overlay
+anchor=top-center
+outer-margin=12,4
+padding=8
+default-timeout=2000
+
+# ==============================================================================
+# Typography & Appearance (Haiku Gold + Indigo Theme)
+# ==============================================================================
+font=CozetteVector 13
+text-alignment=center
+icons=0
+
+background-color=#FFCD1C
+text-color=#131422
+border-size=1
+border-color=#363970
+border-radius=0
+
+# ==============================================================================
+# High Urgency Alerts
+# ==============================================================================
+[urgency=high]
+background-color=#C92A2A
+text-color=#F4F5FA
+border-color=#FFCD1C
+default-timeout=8000

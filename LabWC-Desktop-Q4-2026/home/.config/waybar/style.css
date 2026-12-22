@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Color Palette (GTK Variables)
+   ========================================================================== */
+@define-color bg-primary      #4d51a0;
+@define-color bg-secondary    #414588;
+@define-color bg-dark         #363970;
+@define-color bg-darker       #2a2d58;
+@define-color bg-deepest      #222447;
+@define-color shadow-dark     #131422;
+
+@define-color text-main       #f4f5fa;
+@define-color text-muted      #e8eaf6;
+@define-color text-dark       #000000;
+
+@define-color accent-perf     #ff9e96;
+@define-color accent-bal      #ffe696;
+@define-color accent-save     #96ffbe;
+@define-color accent-muted    #2a2d58;
+
+
+/* ==========================================================================
+   Global Styles & Main Window
+   ========================================================================== */
+* {
+    font-family: CozetteVector, monospace;
+    font-size: 18px;
+}
+
+window#waybar {
+    color: @text-main;
+    text-shadow: 1px 1px 0px @shadow-dark;
+    background: linear-gradient(180deg, @bg-secondary 0%, @bg-primary 100%);
+    border-top: 1px solid @bg-dark;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+label:focus {
+    background-color: @text-dark;
+}
+
+/* ==========================================================================
+   Base Buttons & Workspaces
+   ========================================================================== */
+button {
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    min-height: 0; /* Remove default GTK minimum button height */
+    padding: 0;
+}
+
+button:hover {
+    background: inherit;
+    box-shadow: inherit;
+    text-shadow: inherit;
+}
+
+#workspaces button {
+    color: #9da1db;
+    padding: 2px 12px 0 12px;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+    text-shadow: 1px 1px 0px @shadow-dark;
+}
+
+#workspaces button.urgent {
+    color: @accent-perf;
+}
+
+/* ==========================================================================
+   Taskbar
+   ========================================================================== */
+#taskbar {
+    padding-left: 4px;
+}
+
+#taskbar button {
+    color: @text-main;
+    padding: 2px 6px 0 6px; /* Aligned vertically with workspaces and labels */
+}
+
+#taskbar button.minimized {
+    opacity: 0.5;
+}
+
+/* ==========================================================================
+   Module Layout & Spacing
+   ========================================================================== */
+.modules-left {
+    color: @text-muted;
+}
+
+/* Uniform vertical padding (2px top, 0 bottom) for ALL labels */
+#bluetooth,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#idle_inhibitor,
+#power-profiles-daemon,
+#custom-gammastep,
+#clock {
+    padding-top: 2px;
+    padding-bottom: 0px;
+}
+
+/* Separate horizontal spacing to avoid overriding padding-top */
+#network,
+#pulseaudio,
+#custom-gammastep,
+#idle_inhibitor {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+#bluetooth.connected {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+#power-profiles-daemon,
+#cpu,
+#memory {
+    margin-right: 24px;
+}
+
+#temperature {
+    margin-right: 16px;
+}
+
+#custom-gammastep.deactivated {
+    color: @accent-bal;
+}
+
+#hardware {
+    background: linear-gradient(180deg, @bg-dark 0%, @bg-secondary 100%);
+    padding-left: 16px;
+}
+
+#clock {
+    background: linear-gradient(180deg, @bg-deepest 0%, @bg-darker 100%);
+    color: @text-main;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+#status {
+    background: linear-gradient(180deg, @bg-dark 0%, @bg-secondary 100%);
+    padding-left: 8px;
+    padding-right: 8px;
+    
+}
+
+
+/* ==========================================================================
+   Module-Specific States
+   ========================================================================== */
+#power-profiles-daemon.performance { color: @accent-perf; }
+#power-profiles-daemon.balanced    { color: @accent-bal; }
+#power-profiles-daemon.power-saver { color: @accent-save; }
+
+#pulseaudio.muted {
+    color: @accent-muted;
+}
+
+#temperature.critical {
+    color: red;
+}
+
+#idle_inhibitor.activated {
+    color: @accent-bal;
+}

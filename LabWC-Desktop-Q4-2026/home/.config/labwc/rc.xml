@@ -1,0 +1,301 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+    <gap>20</gap>
+    <adaptiveSync>no</adaptiveSync>
+    <allowTearing>no</allowTearing>
+    <autoEnableOutputs>yes</autoEnableOutputs>
+    <reuseOutputMode>no</reuseOutputMode>
+    <xwaylandPersistence>no</xwaylandPersistence>
+    <primarySelection>yes</primarySelection>
+  </core>
+
+  <placement>
+    <policy>cascade</policy>
+    <cascadeOffset x="40" y="30"/>
+  </placement>
+
+  <theme>
+    <name>rp</name>
+    <icon>Haiku</icon>
+    <fallbackAppIcon>labwc</fallbackAppIcon>
+    <titlebar>
+      <layout>menu,desk,shade:iconify,max,close</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <cornerRadius>0</cornerRadius>
+    <keepBorder>yes</keepBorder>
+    <dropShadows>yes</dropShadows>
+    <dropShadowsOnTiled>no</dropShadowsOnTiled>
+
+    <font place="ActiveWindow">
+      <name>CozetteVector</name>
+      <size>11</size>
+      <slant>normal</slant>
+    </font>
+    <font place="InActiveWindow">
+      <name>CozetteVector</name>
+      <size>11</size>
+      <slant>normal</slant>
+    </font>
+    <font place="MenuItem">
+      <name>CozetteVector</name>
+      <size>12</size>
+      <slant>normal</slant>
+    </font>
+    <font place="OnScreenDisplay">
+      <name>CozetteVector</name>
+      <size>12</size>
+      <slant>normal</slant>
+    </font>
+  </theme>
+
+  <windowSwitcher preview="yes" outlines="yes">
+    <osd show="yes" style="thumbnail" output="all" thumbnailLabelFormat="%T"/>
+    <fields>
+      <field content="icon" width="5%"/>
+      <field content="desktop_entry_name" width="30%"/>
+      <field content="title" width="65%"/>
+    </fields>
+  </windowSwitcher>
+
+  <resistance>
+    <screenEdgeStrength>20</screenEdgeStrength>
+    <windowEdgeStrength>20</windowEdgeStrength>
+    <unSnapThreshold>20</unSnapThreshold>
+    <unMaximizeThreshold>150</unMaximizeThreshold>
+  </resistance>
+
+  <resize>
+    <popupShow>Always</popupShow>
+    <drawContents>yes</drawContents>
+    <minimumArea>4</minimumArea>
+  </resize>
+
+  <focus>
+    <followMouse>yes</followMouse>
+    <followMouseRequiresMovement>yes</followMouseRequiresMovement>
+    <raiseOnFocus>no</raiseOnFocus>
+  </focus>
+
+  <snapping>
+    <range inner="10" outer="10"/>
+    <cornerRange>50</cornerRange>
+    <overlay enabled="yes">
+      <delay inner="500" outer="500"/>
+    </overlay>
+    <topMaximize>no</topMaximize>
+    <notifyClient>always</notifyClient>
+  </snapping>
+
+  <desktops number="4" popupTime="1000"/>
+
+  <regions>
+    <region name="top-left" x="0%" y="0%" height="50%" width="50%"/>
+    <region name="top" x="0%" y="0%" height="20%" width="100%"/>
+    <region name="top-right" x="50%" y="0%" height="50%" width="50%"/>
+    <region name="left" x="0%" y="20%" height="80%" width="50%"/>
+    <region name="center" x="9%" y="11%" height="81%" width="82%"/>
+    <region name="center-big" x="0%" y="0%" height="100%" width="100%"/>
+    <region name="right" x="50%" y="20%" height="80%" width="50%"/>
+    <region name="bottom-left" x="0%" y="50%" height="50%" width="50%"/>
+    <region name="bottom" x="0%" y="20%" height="80%" width="100%"/>
+    <region name="bottom-right" x="50%" y="50%" height="50%" width="50%"/>
+  </regions>
+
+  <keyboard>
+    <numlock>off</numlock>
+    <layoutScope>global</layoutScope>
+    <repeatRate>25</repeatRate>
+    <repeatDelay>600</repeatDelay>
+
+    <!-- Window Management -->
+    <keybind key="W-Tab">
+      <action name="NextWindow" workspace="all"/>
+    </keybind>
+    <keybind key="W-t">
+      <action name="ToggleOmnipresent"/>
+      <action name="ToggleAlwaysOnTop"/>
+    </keybind>
+    <keybind key="W-S-q">
+      <action name="Close"/>
+    </keybind>
+    <keybind key="W-f">
+      <action name="ToggleFullscreen"/>
+    </keybind>
+    <keybind key="XF86FullScreen">
+      <action name="ToggleFullscreen"/>
+    </keybind>
+
+    <!-- Tiling & Regions -->
+    <keybind key="W-C-S-Left">
+      <action name="GrowToEdge" direction="left"/>
+    </keybind>
+    <keybind key="W-C-S-Right">
+      <action name="GrowToEdge" direction="right"/>
+    </keybind>
+    <keybind key="W-C-S-Up">
+      <action name="GrowToEdge" direction="up"/>
+    </keybind>
+    <keybind key="W-C-S-Down">
+      <action name="GrowToEdge" direction="down"/>
+    </keybind>
+
+    <keybind key="W-Left">
+      <action name="ToggleSnapToRegion" region="left"/>
+    </keybind>
+    <keybind key="W-Right">
+      <action name="ToggleSnapToRegion" region="right"/>
+    </keybind>
+    <keybind key="W-Up">
+      <action name="ToggleSnapToRegion" region="top"/>
+    </keybind>
+    <keybind key="W-Down">
+      <action name="ToggleSnapToRegion" region="bottom"/>
+    </keybind>
+
+    <keybind key="W-S-Up">
+      <action name="ToggleSnapToRegion" region="top-right"/>
+      <action name="Focus"/>
+    </keybind>
+    <keybind key="W-S-Down">
+      <action name="ToggleSnapToRegion" region="bottom-left"/>
+      <action name="Focus"/>
+    </keybind>
+    <keybind key="W-S-Left">
+      <action name="ToggleSnapToRegion" region="top-left"/>
+      <action name="Focus"/>
+    </keybind>
+    <keybind key="W-S-Right">
+      <action name="ToggleSnapToRegion" region="bottom-right"/>
+      <action name="Focus"/>
+    </keybind>
+    <keybind key="W-S-c">
+      <action name="ToggleSnapToRegion" region="center"/>
+    </keybind>
+    <keybind key="W-S-a">
+      <action name="ToggleSnapToRegion" region="center-big"/>
+    </keybind>
+
+    <!-- Workspaces -->
+    <keybind key="W-1"><action name="GoToDesktop" to="1"/></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2"/></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3"/></keybind>
+    <keybind key="W-4"><action name="GoToDesktop" to="4"/></keybind>
+
+    <keybind key="W-S-1"><action name="SendToDesktop" to="1" follow="yes"/></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop" to="2" follow="yes"/></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop" to="3" follow="yes"/></keybind>
+    <keybind key="W-S-4"><action name="SendToDesktop" to="4" follow="yes"/></keybind>
+
+    <keybind key="W-C-Left"><action name="GoToDesktop" to="left"/></keybind>
+    <keybind key="W-C-Right"><action name="GoToDesktop" to="right"/></keybind>
+
+    <!-- Applications & Scripts -->
+    <keybind key="W-Return">
+      <action name="Execute" command="footclient"/>
+    </keybind>
+    <keybind key="W-S-Return">
+      <action name="Execute" command="footclient --override=colors-dark.background=4d51a0 --override=colors-dark.foreground=fffffe"/>
+    </keybind>
+    <keybind key="W-S-C-Return">
+      <action name="Execute" command="footclient --override=colors-dark.background=fffffe --override=colors-dark.foreground=000000"/>
+    </keybind>
+    <keybind key="W-Space">
+      <action name="Execute" command="fuzzel"/>
+    </keybind>
+    <keybind key="W-S-Space">
+      <action name="Execute" command="~/.config/scripts/fuzzel-clipboard.sh"/>
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute" command="pcmanfm-qt"/>
+    </keybind>
+    <keybind key="W-S-e">
+      <action name="Execute" command="~/.config/scripts/fuzzel-power.sh"/>
+    </keybind>
+
+    <!-- Reload Configs -->
+    <keybind key="W-C-b">
+      <action name="Execute" command="killall -SIGUSR2 waybar"/>
+      <action name="Execute" command="notify-send 'Reload!'"/>
+    </keybind>
+    <keybind key="W-C-r">
+      <action name="Execute" command="labwc -r"/>
+      <action name="Execute" command="notify-send 'Reload!'"/>
+    </keybind>
+
+    <!-- Hardware Keys -->
+    <keybind key="XF86_AudioLowerVolume">
+      <action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"/>
+    </keybind>
+    <keybind key="XF86_AudioRaiseVolume">
+      <action name="Execute" command="wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"/>
+    </keybind>
+    <keybind key="XF86_AudioMute">
+      <action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"/>
+    </keybind>
+    <keybind key="XF86_MonBrightnessUp">
+      <action name="Execute" command="brightnessctl set +10%"/>
+    </keybind>
+    <keybind key="XF86_MonBrightnessDown">
+      <action name="Execute" command="brightnessctl set 10%-"/>
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute" command="grim -l 1"/>
+      <action name="Execute" command="notify-send 'Screenshot!'"/>
+    </keybind>
+  </keyboard>
+
+  <mouse>
+    <default/>
+    <doubleClickTime>500</doubleClickTime>
+
+    <context name="TitleBar">
+      <mousebind direction="Up" action="Scroll">
+        <action name="Unshade"/>
+        <action name="Focus"/>
+      </mousebind>
+      <mousebind direction="Down" action="Scroll">
+        <action name="Unfocus"/>
+        <action name="Shade"/>
+      </mousebind>
+    </context>
+
+    <context name="Title">
+      <mousebind button="Middle" action="Click">
+        <action name="Kill"/>
+      </mousebind>
+    </context>
+
+    <context name="AllDesktops">
+      <mousebind button="Left" action="Click">
+        <action name="ToggleOmnipresent"/>
+        <action name="ToggleAlwaysOnTop"/>
+      </mousebind>
+    </context>
+
+    <context name="Root">
+      <mousebind direction="Up" action="Scroll">
+        <action name="GoToDesktop" to="left" wrap="yes"/>
+      </mousebind>
+      <mousebind direction="Down" action="Scroll">
+        <action name="GoToDesktop" to="right" wrap="yes"/>
+      </mousebind>
+    </context>
+  </mouse>
+
+  <libinput>
+    <device category="default">
+      <tap>yes</tap>
+      <threeFingerDrag>yes</threeFingerDrag>
+      <disableWhileTyping>yes</disableWhileTyping>
+      <scrollFactor>1.0</scrollFactor>
+    </device>
+  </libinput>
+
+  <menu>
+    <ignoreButtonReleasePeriod>250</ignoreButtonReleasePeriod>
+    <showIcons>no</showIcons>
+  </menu>
+</labwc_config>

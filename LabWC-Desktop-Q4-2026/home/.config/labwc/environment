@@ -1,0 +1,49 @@
+#
+# Riccardo Palombo - https://riccardo.im
+#
+
+# ==============================================================================
+# Desktop & Portal Integration
+# ==============================================================================
+# Required for xdg-desktop-portal-wlr (screen sharing / recording)
+XDG_CURRENT_DESKTOP=labwc:wlroots
+
+# ==============================================================================
+# Input & Cursor
+# ==============================================================================
+XKB_DEFAULT_LAYOUT=it
+# XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle
+
+XCURSOR_THEME=Adwaita
+XCURSOR_SIZE=24
+# WLR_NO_HARDWARE_CURSORS=1
+
+# ==============================================================================
+# Default Applications & Tools
+# ==============================================================================
+BROWSER=firefox
+EDITOR=micro
+GRIM_DEFAULT_DIR=$HOME/Pictures/screenshot/
+
+# ==============================================================================
+# Toolkit & Application Compatibility (Wayland / Java / Qt)
+# ==============================================================================
+# Native Wayland for Firefox
+MOZ_ENABLE_WAYLAND=1
+
+# Fix blank windows and offset menus in Java/JetBrains apps
+# Ref: https://github.com/swaywm/sway/issues/595
+_JAVA_AWT_WM_NONREPARENTING=1
+
+# Qt6 theming and Wayland backend (with XWayland fallback)
+QT_QPA_PLATFORM=wayland;xcb
+QT_QPA_PLATFORMTHEME=qt6ct
+QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+QT_AUTO_SCREEN_SCALE_FACTOR=1
+
+# ==============================================================================
+# Hardware Video Acceleration (Intel)
+# ==============================================================================
+LIBVA_DRIVER_NAME=iHD
+VDPAU_DRIVER=va_gl
+# MESA_LOADER_DRIVER_OVERRIDE=crocus

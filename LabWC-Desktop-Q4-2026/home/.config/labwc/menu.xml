@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu >
+    <menu id="root-menu" label="Applications">
+        <menu id="Editors" label="Editors" icon="/usr/share/icons/Haiku/48x48/categories/applications-development.png">
+            <item label="Gram" icon="/usr/share/icons/Haiku/48x48/apps/engrampa.png">
+                <action name="Execute">
+                    <command>/usr/bin/gram</command>
+                </action>
+            </item>
+            <item label="Micro" icon="/usr/share/icons/Haiku/48x48/apps/microtube.png">
+                <action name="Execute">
+                    <command>foot micro</command>
+                </action>
+            </item>
+        </menu> <!-- Editors -->
+        <menu id="Graphics" label="Graphics" icon="/usr/share/icons/Haiku/48x48/categories/applications-graphics.png">
+            <item label="Imv">
+                <action name="Execute">
+                    <command>imv</command>
+                </action>
+            </item>
+            <item label="Imv-dir">
+                <action name="Execute">
+                    <command>imv-dir</command>
+                </action>
+            </item>
+        </menu> <!-- Graphics -->
+        <menu id="Internet" label="Internet" icon="/usr/share/icons/Haiku/48x48/categories/applications-internet.png">
+            <item label="Firefox" icon="/usr/share/icons/Haiku/48x48/apps/firefox.png">
+                <action name="Execute">
+                    <command>/usr/lib/firefox/firefox</command>
+                </action>
+            </item>
+        </menu> <!-- Internet -->
+        <menu id="Multimedia" label="Multimedia" icon="/usr/share/icons/Haiku/48x48/categories/applications-multimedia.png">
+            <item label="Mpv Media Player" icon="/usr/share/icons/hicolor/32x32/apps/mpv.png">
+                <action name="Execute">
+                    <command>mpv --player-operation-mode=pseudo-gui --</command>
+                </action>
+            </item>
+            <item label="Volume Control" icon="/usr/share/icons/hicolor/scalable/apps/org.pulseaudio.pavucontrol.svg">
+                <action name="Execute">
+                    <command>pavucontrol</command>
+                </action>
+            </item>
+        </menu> <!-- Multimedia -->
+        <menu id="Settings" label="Settings" icon="/usr/share/icons/Haiku/48x48/categories/preferences-desktop-peripherals.png">
+            <item label="Bluetooth Adapters" icon="/usr/share/icons/hicolor/16x16/devices/blueman-device.png">
+                <action name="Execute">
+                    <command>blueman-adapters</command>
+                </action>
+            </item>
+            <item label="Bluetooth Manager" icon="/usr/share/icons/hicolor/48x48/apps/blueman.png">
+                <action name="Execute">
+                    <command>blueman-manager</command>
+                </action>
+            </item>
+            <item label="Desktop" icon="/usr/share/icons/Haiku/48x48/places/user-desktop.png">
+                <action name="Execute">
+                    <command>pcmanfm-qt --desktop-pref=general</command>
+                </action>
+            </item>
+            <item label="GTK Settings" icon="/usr/share/pixmaps/nwg-look.svg">
+                <action name="Execute">
+                    <command>nwg-look</command>
+                </action>
+            </item>
+            <item label="Qt6 Settings" icon="/usr/share/icons/Haiku/48x48/apps/preferences-desktop-theme.png">
+                <action name="Execute">
+                    <command>qt6ct</command>
+                </action>
+            </item>
+            <item label="Volume Control" icon="/usr/share/icons/hicolor/scalable/apps/org.pulseaudio.pavucontrol.svg">
+                <action name="Execute">
+                    <command>pavucontrol</command>
+                </action>
+            </item>
+        </menu> <!-- Settings -->
+        <menu id="System" label="System" icon="/usr/share/icons/Haiku/48x48/categories/applications-system.png">
+            <item label="Dolphin" icon="/usr/share/icons/hicolor/scalable/apps/org.kde.dolphin.svg">
+                <action name="Execute">
+                    <command>dolphin</command>
+                </action>
+            </item>
+            <item label="Foot" icon="/usr/share/icons/hicolor/48x48/apps/foot.png">
+                <action name="Execute">
+                    <command>foot</command>
+                </action>
+            </item>
+            <item label="Foot Client" icon="/usr/share/icons/hicolor/48x48/apps/foot.png">
+                <action name="Execute">
+                    <command>footclient</command>
+                </action>
+            </item>
+            <item label="Foot Server" icon="/usr/share/icons/hicolor/48x48/apps/foot.png">
+                <action name="Execute">
+                    <command>foot --server</command>
+                </action>
+            </item>
+            <item label="Xwayland">
+                <action name="Execute">
+                    <command>/usr/bin/Xwayland  -displayfd 1</command>
+                </action>
+            </item>
+        </menu> <!-- System -->
+        <menu id="Utilities" label="Utilities" icon="/usr/share/icons/Haiku/48x48/categories/applications-utilities.png">
+            <item label="Ark" icon="/usr/share/icons/breeze-dark/devices/24/tv.svg">
+                <action name="Execute">
+                    <command>ark</command>
+                </action>
+            </item>
+            <item label="KNewStuff Dialog" icon="/usr/share/icons/Haiku/48x48/actions/get-hot-new-stuff.png">
+                <action name="Execute">
+                    <command>knewstuff-dialog6</command>
+                </action>
+            </item>
+            <item label="Micro" icon="/usr/share/icons/Haiku/48x48/apps/microtube.png">
+                <action name="Execute">
+                    <command>foot micro</command>
+                </action>
+            </item>
+            <item label="PCManFM-Qt File Manager" icon="/usr/share/icons/hicolor/scalable/apps/pcmanfm-qt.svg">
+                <action name="Execute">
+                    <command>pcmanfm-qt</command>
+                </action>
+            </item>
+        </menu> <!-- Utilities -->
+        <separator />
+        <item label="Exit" icon="/usr/share/icons/breeze/actions/32/system-log-out.svg">
+            <action name="Exit">
+            </action>
+        </item>
+    </menu>
+</openbox_menu>
