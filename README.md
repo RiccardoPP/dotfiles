@@ -2,7 +2,7 @@
 
 Here's all my dotfiles. A README with some general instructions is included in every directories. Have fun with Linux!
 
-## LabWC -  Desktop Q4 206
+## LabWC -  Desktop Q4 2026
 [Go to files](LabWC-Desktop-Q4-2026)
 
 ![LabWC-Alpine-Chromebook-Lenovo](LabWC-Desktop-Q4-2026/screen.png)
