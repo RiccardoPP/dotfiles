@@ -1,7 +1,8 @@
 # Alpine Linux Dotfiles (Labwc)
 
 **Riccardo Palombo** — `email at riccardo dot im`
-**Video:**
+
+**Video:** — https://youtu.be/umNyfMMJZko
 
 > Minimalist Wayland rice built on **Alpine Linux** and **Labwc**, optimized for a **2560×1440 (2K)** display with a retro UNIX/OS-inspired indigo & warm terracotta palette.
 
